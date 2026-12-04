@@ -1258,6 +1258,14 @@ a {
   font-size: 12px;
 }
 
+.featuredMeta .projectLink {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: #6dd9ff;
+  margin-bottom: 1rem;
+}
+
 .featuredMeta .tags {
   margin: 20px 0;
 }
@@ -2708,9 +2716,9 @@ footer > div > button {
 
 .teamGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
-  max-width: 1050px;
+  max-width: 512px;
   margin: 45px auto 0;
 }
 

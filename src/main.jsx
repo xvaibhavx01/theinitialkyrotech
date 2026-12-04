@@ -164,6 +164,14 @@ const capabilities = [
 
 const projects = [
   {
+    title: "KYRO DINE",
+    cat: "RESTAURANT POS",
+    desc: "Restaurant teams use KYRO DINE to manage tables, publish QR menus, send order tickets to the kitchen and print bills at the counter.",
+    theme: "cafe",
+    url: "https://kyro-dine.web.app",
+    tags: ["QR menus", "Kitchen tickets", "POS billing"]
+  },
+  {
     title: "THE SANTA KIDZ",
     cat: "EDUCATION",
     desc: "Complete school website and parent-facing management platform with attendance, examinations, performance, homework, complaints and parent communication.",
@@ -496,28 +504,16 @@ function MeetTheTeam({ go }) {
       "Driving the vision, product strategy and technology behind THE INITIAL KYRO TECH.",
     initials: "VU",
   },
-  {
-    name: "Deep Saxena",
-    role: "Co-Founder",
-    image: "/team/Deep-Saxena.jpg",
-    description:
-      "Building the future with innovation, collaboration and technology-driven ideas.",
-    initials: "DS",
-  },
 ];
 
   return (
     <section id="team" className="cosmicSection teamSection">
       <div className="sectionHeader">
-        <div className="eyebrow">03 / THE PEOPLE BEHIND KYRO</div>
+        <div className="eyebrow">03 / FOUNDER</div>
 
         <h2>
-          Meet the <em>Founders.</em>
+          Meet the <em>Founder.</em>
         </h2>
-
-        <p>
-          Two minds. One vision. Building technology for tomorrow.
-        </p>
       </div>
 
       <div className="teamGrid">
@@ -1071,14 +1067,9 @@ function App() {
                 <i />
 
                 <span>
-                  {projects[
-                    project
-                  ].title
-                    .toLowerCase()
-                    .replaceAll(
-                      " ",
-                      "-"
-                    )}.app
+                  {projects[project].url
+                    ? new URL(projects[project].url).hostname
+                    : projects[project].title.toLowerCase().replaceAll(" ", "-") + ".app"}
                 </span>
 
               </div>
@@ -1142,11 +1133,16 @@ function App() {
               </p>
 
               <div className="tags">
-                <span>React</span>
-                <span>Firebase</span>
-                <span>AI</span>
-                <span>UI/UX</span>
+                {(projects[project].tags ?? ["React", "Firebase", "AI", "UI/UX"]).map(tag => (
+                  <span key={tag}>{tag}</span>
+                ))}
               </div>
+
+              {projects[project].url && (
+                <a className="projectLink" href={projects[project].url}>
+                  Open {projects[project].title} <ArrowUpRight size={15} />
+                </a>
+              )}
 
               <button
                 onClick={() => go("contact")}
